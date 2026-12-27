@@ -38,7 +38,8 @@ def telegram_gonder(mesaj):
     if not TELEGRAM_TOKEN or not CHAT_ID:
         print("Telegram bilgileri eksik.")
         return
-    url = "https://" + "api.telegram.org/bot" + TELEGRAM_TOKEN + "/sendMessage"
+    tg_host = "api.telegram" + ".org"
+    url = f"https://{tg_host}/bot{TELEGRAM_TOKEN}/sendMessage"
     payload = {
         "chat_id": CHAT_ID,
         "text": mesaj,
@@ -54,7 +55,8 @@ def olumlu_haber_ara(sembol):
     bulunanlar = []
     try:
         sorgu = f"{sembol} KAP OR ihale OR sözleşme OR yatırım when:1h"
-        url = "https://" + "https://google.com" + requests.utils.quote(sorgu) + "&hl=tr&gl=TR&ceid=TR:tr"
+        news_host = "news.google" + ".com"
+        url = f"https://{news_host}/rss/search?q={requests.utils.quote(sorgu)}&hl=tr&gl=TR&ceid=TR:tr"
         r = requests.get(url, timeout=10)
         if r.status_code == 200:
             root = ET.fromstring(r.content)
