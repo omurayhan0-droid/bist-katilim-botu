@@ -102,7 +102,7 @@ def tarama_yap():
             teknik_onay = (ozet_15 in ["STRONG_BUY", "BUY"]) and (ozet_1 in ["STRONG_BUY", "BUY"])
             haberler = olumlu_haber_ara(sembol)
 
-                        if haberler or (ozet_15 == "STRONG_BUY" and ozet_1 == "STRONG_BUY"):
+            if haberler or (ozet_15 == "STRONG_BUY" and ozet_1 == "STRONG_BUY"):
 
                 mesaj_satir = (
                     f"🟢 <b>#{sembol}</b> | Fiyat: <b>{fiyat:.2f} TL</b>\n"
